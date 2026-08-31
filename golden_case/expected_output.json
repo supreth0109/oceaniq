@@ -1,0 +1,148 @@
+{
+  "scenario": "CONTROLLED VALIDATION SCENARIO",
+  "scenario_detail": "Not a real historical incident. Drift physics, spill mask, vessel identities and AIS gaps are real; the scene is relocated to a location with confirmed 2024 vessel traffic because CMEMS forcing for Indian waters is not yet available.",
+  "satellite_image_url": "assets/scene_palsar_0.png",
+  "spill_mask": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          61.025215,
+          6.708194999999996
+        ],
+        [
+          61.02361500000001,
+          6.709594999999993
+        ],
+        [
+          61.020965000000004,
+          6.712344999999992
+        ],
+        [
+          61.021015000000006,
+          6.712994999999992
+        ],
+        [
+          61.021515,
+          6.712794999999993
+        ],
+        [
+          61.022415,
+          6.712394999999994
+        ],
+        [
+          61.024015000000006,
+          6.710794999999997
+        ],
+        [
+          61.025215,
+          6.710594999999991
+        ],
+        [
+          61.025215,
+          6.708194999999996
+        ]
+      ]
+    ]
+  },
+  "origin_region": {
+    "polygon": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            60.99950015,
+            6.663834549999997
+          ],
+          [
+            61.042899850000005,
+            6.663834549999997
+          ],
+          [
+            61.042899850000005,
+            6.728565449999991
+          ],
+          [
+            60.99950015,
+            6.728565449999991
+          ],
+          [
+            60.99950015,
+            6.663834549999997
+          ]
+        ]
+      ]
+    },
+    "time_window": {
+      "start": "2024-01-02T12:00:00Z",
+      "end": "2024-01-03T00:00:00Z"
+    }
+  },
+  "candidate_ships": [
+    {
+      "id": "422130075",
+      "name": "AL>ARIYA",
+      "track": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            61.0148,
+            6.7186
+          ],
+          [
+            61.0148,
+            6.7186
+          ]
+        ]
+      },
+      "score": 23.7,
+      "factors": [
+        {
+          "label": "Proximity to origin",
+          "score": 94.8,
+          "explanation": "Closest approach to the reconstructed origin was 2.6 km."
+        },
+        {
+          "label": "Timing overlap",
+          "score": 0.0,
+          "explanation": "No overlap: observed 2024-01-06 23:48Z, outside the 2024-01-02 12:00Z to 2024-01-03 00:00Z window."
+        },
+        {
+          "label": "Trajectory consistency",
+          "score": 0.0,
+          "explanation": "Not computable: only one observed position is available (GFW tracks dataset returns 403 for this token)."
+        },
+        {
+          "label": "Drift agreement",
+          "score": 0.0,
+          "explanation": "Not computable: only one observed position is available (GFW tracks dataset returns 403 for this token)."
+        },
+        {
+          "label": "AIS discrepancy",
+          "score": 0.0,
+          "explanation": "No AIS gap detected inside the window."
+        }
+      ],
+      "flag": "IRN",
+      "type": "fishing"
+    }
+  ],
+  "provenance": {
+    "scenario": "CONTROLLED VALIDATION SCENARIO",
+    "origin": "real OpenDrift backward run",
+    "drift_forcing": "OpenDrift bundled NorKyst sample (western Norway, Nov 2015)",
+    "georeferencing": "Path B - assumed anchor and pixel size, no geotransform",
+    "vessel_tracks": "REAL single observation per vessel (gap-event position). Full tracks unavailable: GET /v3/vessels/{id}/tracks returns HTTP 403 for dataset public-global-all-tracks:latest with this token.",
+    "track_quality": "single_observation - heading and drift agreement not computable",
+    "vessel_identities": "REAL - live GFW query",
+    "transposition": {
+      "applied": true,
+      "delta_lon": 56.29295,
+      "delta_lat": -53.08032,
+      "epoch_shift_to": "2024-01-03T00:00:00Z",
+      "reason": "GFW holds no vessel data for the NorKyst sample domain in 2015; drift shape and scale are real, map position and epoch are moved."
+    },
+    "candidate_source": "loitering events (date range widened to 2024, box unchanged)",
+    "candidate_caveat": "Gap events in the 12h window: 0. The one gap-event object was type=gear (a buoy), not a vessel. The listed vessel comes from a loitering event at the SAME origin box with the date range widened to 2024; it therefore scores 0 on timing overlap, which is why its total is low. The origin box was never widened."
+  }
+}
